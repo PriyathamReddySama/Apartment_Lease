@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Application Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800 text-white px-6 py-4 flex justify-between items-center">
+    <a href="{{ url_for('tenant_home') }}" class="text-2xl font-bold">Apartment Portal</a>
+    <div class="space-x-4 text-sm font-medium">
+      <a href="{{ url_for('view_tenant_applications') }}" class="hover:underline">My Applications</a>
+      <a href="{{ url_for('logout') }}" class="hover:underline">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Application Details</h1>
+      
+      <div>
+        {% if application.status == 'pending' %}
+          <span class="inline-block px-3 py-1 text-sm font-semibold text-blue-700 bg-blue-100 rounded-full">Pending Review</span>
+        {% elif application.status == 'approved' %}
+          <span class="inline-block px-3 py-1 text-sm font-semibold text-green-700 bg-green-100 rounded-full">Approved</span>
+        {% elif application.status == 'rejected' %}
+          <span class="inline-block px-3 py-1 text-sm font-semibold text-red-700 bg-red-100 rounded-full">Rejected</span>
+        {% else %}
+          <span class="inline-block px-3 py-1 text-sm font-semibold text-gray-700 bg-gray-100 rounded-full">{{ application.status|title }}</span>
+        {% endif %}
+      </div>
+    </div>
+    
+    <!-- Apartment Information -->
+    <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
+      <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+        <h2 class="text-xl font-semibold text-gray-800">Apartment Information</h2>
+      </div>
+      
+      <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <p class="text-gray-600 text-sm">Apartment Number</p>
+            <p class="font-medium">{{ apartment.apartment_number }}</p>
+          </div>
+          
+          <div>
+            <p class="text-gray-600 text-sm">Community</p>
+            <p class="font-medium">{{ community.name if community else 'Unknown' }}</p>
+          </div>
+          
+          <div>
+            <p class="text-gray-600 text-sm">Floor</p>
+            <p class="font-medium">{{ apartment.floor_number }}</p>
+          </div>
+          
+          <div>
+            <p class="text-gray-600 text-sm">Bedrooms / Bathrooms</p>
+            <p class="font-medium">{{ apartment.bedrooms }} bed / {{ apartment.bathrooms }} bath</p>
+          </div>
+          
+          <div>
+            <p class="text-gray-600 text-sm">Monthly Rent</p>
+            <p class="font-medium text-blue-600">${{ apartment.rent }}</p>
+          </div>
+          
+          <div>
+            <p class="text-gray-600 text-sm">Status</p>
+            <p class="font-medium">{{ apartment.status|title }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Application Information -->
+    <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
+      <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+        <h2 class="text-xl font-semibold text-gray-800">Application Information</h2>
+      </div>
+      
+      <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <p class="text-gray-600 text-sm">Application Date</p>
+            <p class="font-medium">{{ application.application_date.strftime('%Y-%m-%d') if application.application_date else 'N/A' }}</p>
+          </div>
+          
+          <div>
+            <p class="text-gray-600 text-sm">Desired Move-in Date</p>
+            <p class="font-medium">{{ application.move_in_date.strftime('%Y-%m-%d') if application.move_in_date else 'N/A' }}</p>
+          </div>
+          
+          <div>
+            <p class="text-gray-600 text-sm">Lease Term</p>
+            <p class="font-medium">{{ application.lease_term }} months</p>
+          </div>
+          
+         
+          
+          {% if application.reviewed_by %}
+          <div>
+            <p class="text-gray-600 text-sm">Reviewed By</p>
+            <p class="font-medium">{{ application.reviewed_by }}</p>
+          </div>
+          {% endif %}
+          
+          {% if application.decision_date %}
+          <div>
+            <p class="text-gray-600 text-sm">Decision Date</p>
+            <p class="font-medium">{{ application.decision_date.strftime('%Y-%m-%d') if application.decision_date else 'N/A' }}</p>
+          </div>
+          {% endif %}
+        </div>
+        
+        {% if application.additional_notes %}
+        <div class="mt-4">
+          <p class="text-gray-600 text-sm mb-1">Additional Notes</p>
+          <p class="p-3 bg-gray-50 rounded-md">{{ application.additional_notes }}</p>
+        </div>
+        {% endif %}
+        
+        {% if application.status == 'rejected' and application.rejection_reason %}
+        <div class="mt-6 p-4 bg-red-50 border border-red-100 rounded-md">
+          <p class="text-gray-700 font-medium mb-1">Rejection Reason</p>
+          <p class="text-gray-600">{{ application.rejection_reason }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <!-- Lease Agreement Section (if approved) -->
+    {% if application.status == 'approved' %}
+      {% if lease_agreement %}
+      <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
+        <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+          <h2 class="text-xl font-semibold text-gray-800">Lease Agreement</h2>
+        </div>
+        
+        <div class="p-6">
+          <!-- Lease agreement details would go here -->
+          <p>Lease agreement details will be displayed here.</p>
+        </div>
+      </div>
+      {% else %}
+      <div class="bg-green-50 border border-green-200 rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold text-green-800 mb-4">Congratulations! Your application has been approved.</h2>
+        <p class="text-green-700 mb-6">To proceed with the leasing process, please complete your lease agreement.</p>
+        
+        {% if application.status == 'approved' and application.payment_status != 'paid' %}
+        <form method="POST" action="{{ url_for('tenant_complete_lease_and_payment', application_id=application._id) }}" class="mt-4">
+          <button type="submit" class="w-full px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">
+            Complete Lease Agreement
+          </button>
+        </form>
+        {% endif %}
+      </div>
+      {% endif %}
+    {% endif %}
+    
+    <div class="flex justify-between">
+      <a href="{{ url_for('view_tenant_applications') }}" 
+         class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500">
+        Back to Applications
+      </a>
+      
+      {% if application.status == 'pending' %}
+      <form method="POST" action="{{ url_for('withdraw_application', application_id=application._id) }}" 
+            onsubmit="return confirm('Are you sure you want to withdraw this application? This action cannot be undone.');">
+        <button type="submit" 
+                class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500">
+          Withdraw Application
+        </button>
+      </form>
+      {% endif %}
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center text-sm">
+      <p>&copy; 2025 Apartment Management. All rights reserved.</p>
+      <a href="#" class="hover:underline text-gray-300">Contact Us</a>
+    </div>
+  </footer>
+
+  <script>
+    function confirmWithdraw() {
+      if (confirm('Are you sure you want to withdraw this application? This action cannot be undone.')) {
+        // Submit withdrawal form
+        // This would be implemented with a form submission to a withdraw endpoint
+        alert('Application withdrawal functionality will be implemented.');
+      }
+    }
+  </script>
+</body>
+</html>
