@@ -1,64 +1,61 @@
 # 🏢 Apartment Leasing Management System
 
 ## 📌 Overview
-The **Apartment Leasing Management System** is a database-driven portal designed to streamline apartment leasing, tenant management, and rent payment processes. It ensures smooth interaction between **Admins, Community Managers, and Tenants** while maintaining transparency and accurate records.
+The **Apartment Leasing Management System** is a database-driven application designed to streamline apartment leasing, tenant management, and rent payment processes. It enables smooth interaction between Admins, Community Managers, and Tenants while ensuring transparency and accurate record keeping.
 
-This system supports multiple apartment communities and provides role-based access control to improve operational efficiency and reduce manual errors.
+The system supports multiple communities and provides secure, role-based access control.
 
 ---
 
-## 🎯 Purpose
-The portal enables:
-- Apartment applications
-- Lease agreement management
-- Rent and deposit payments
-- Lease renewal tracking
-- Multi-community management
-
-Community Managers handle leasing and rent operations, while Admins oversee the entire system.
+## 🎯 Objective
+- Simplify apartment leasing workflows  
+- Manage tenant applications and approvals  
+- Track rent payments and deposits  
+- Handle lease agreements and renewals  
+- Support multi-community management  
 
 ---
 
 ## 👥 User Roles
 
-### **Admins**
-- System-wide control  
-- Manage communities and user roles  
-- Approve Community Managers  
-- Monitor financial activities  
+### Admin
+- Full system control  
+- Manage communities and managers  
+- Monitor financial records  
+- Configure system settings  
 
-### **Community Managers**
+### Community Manager
 - Review tenant applications  
-- Approve/reject leases  
+- Approve or reject leases  
 - Prepare lease agreements  
-- Track deposits and rent payments  
-- Handle lease renewals  
+- Track rent payments  
+- Manage renewals  
 
-### **Tenants**
+### Tenant
 - Apply for apartments  
 - Sign lease agreements  
-- Pay deposits and rent  
+- Pay rent and deposits  
 - View lease and payment history  
 - Request renewals  
 
 ---
 
 ## 🔄 Leasing Workflow
-1. Tenant applies for an apartment  
+1. Tenant applies for apartment  
 2. Manager reviews application  
-3. Lease agreement is prepared if approved  
+3. Lease agreement prepared if approved  
 4. Tenant signs lease  
 5. Tenant pays:
    - Security deposit  
    - First-month rent  
 6. Lease becomes active  
-7. Renewal before expiration (optional)
+7. Lease renewal before expiration  
 
 ---
 
 ## 🗄️ Database Design
 
-### **Main Entities**
+### Entities
 - Admins  
 - Managers  
 - Communities  
@@ -68,32 +65,42 @@ Community Managers handle leasing and rent operations, while Admins oversee the 
 - Lease Agreements  
 - Rent Payments  
 
-### **Key Relationships**
-- Each community has a manager  
+### Relationships
+- Managers oversee communities  
 - Tenants apply for apartments  
-- Managers review applications  
-- Lease agreements connect tenants to units  
-- Rent payments are linked to leases  
+- Lease agreements link tenants and units  
+- Payments linked to lease records  
 
 ---
 
 ## 🧩 Key Features
 - Centralized management system  
 - Multi-community support  
-- Online application process  
+- Online lease applications  
 - Lease lifecycle tracking  
-- Automated rent management  
+- Automated rent tracking  
 - Financial transparency  
 - Role-based secure access  
 
 ---
 
-## ✅ Benefits
-- Reduced manual errors  
-- Improved record accuracy  
-- Transparent financial tracking  
-- Scalable for multiple communities  
-- Efficient lease and rent handling  
+## 💻 System Requirements
+
+### Software
+- Database system (MySQL/SQL Server)  
+- Web interface or management portal  
+
+### Hardware
+- Standard PC/Laptop  
+- Minimum 4GB RAM  
 
 ---
 
+## ✅ Benefits
+- Reduced manual work  
+- Improved record accuracy  
+- Transparent financial tracking  
+- Scalable for multiple communities  
+- Efficient leasing management  
+
+---
